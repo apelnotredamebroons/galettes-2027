@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>APEL – Opération Brioche des Rois – Flyer</title>
+    <style>
+        /* Police servie depuis le dépôt (et non par Google) : aucune connexion
+           à un tiers à l'ouverture de la page. Licence : fonts/OFL.txt */
+        @font-face {
+            font-family: 'Lobster';
+            font-style: normal;
+            font-weight: 400;
+            font-display: swap;
+            src: url('fonts/lobster-latin.woff2') format('woff2');
+        }
+
+        /* ──────────────────────────────────────────────────────────────
+           PALETTE : couleurs du site snackdeuc.com (brun, bordeaux,
+           jaune doré, beige), ajustées pour rester lisibles en noir et
+           blanc : textes toujours en brun, bordeaux ou noir (gris foncés),
+           jaune doré réservé aux filets (gris clair), fonds presque blancs.
+           ────────────────────────────────────────────────────────────── */
+        :root {
+            /* brun + bordeaux + jaune doré + beige Snack'Deuc */
+            --principal: #46382E;
+            --principal-dark: #1A171B;
+            --accent: #A00C16;
+            --or: #F8B333;
+            --or-dark: #D9961A;
+            --texte: #1A171B;
+            --texte-doux: #6B5E52;
+            --fond-page: #E5DDCE;
+            --fond-flyer: #FBF8F3;
+            --fond-ligne: #F0EADF;
+            --titre-font: 'Lobster', 'Georgia', serif;
+            --titre-weight: 400;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--fond-page);
+            font-family: 'Segoe UI', Tahoma, Arial, Helvetica, sans-serif;
+            color: var(--texte);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 24px 20px 60px;
+        }
+
+        /* ── BARRE DE CONTRÔLE (masquée à l'impression) ────────────── */
+        .controls {
+            background: #fff;
+            padding: 12px 22px;
+            border-radius: 12px;
+            border: 2px solid var(--principal);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .controls h2 {
+            font-size: 15px;
+            color: var(--principal-dark);
+        }
+
+        .controls button {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            background: var(--or);
+            color: var(--texte);
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .controls button:hover {
+            background: var(--or-dark);
+            color: #fff;
+        }
+
+        /* ──────────────────────────────────────────────────────────────
+           FEUILLE A4 PAYSAGE = 2 FLYERS A5 PORTRAIT CÔTE À CÔTE
+           ────────────────────────────────────────────────────────────── */
+        .sheet {
+            width: 297mm;
+            height: 210mm;
+            display: flex;
+            background: #fff;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+        }
+
+        .flyer {
+            width: 148.5mm;
+            height: 210mm;
+            padding: 7mm 10mm 6mm;
+            display: flex;
+            flex-direction: column;
+            gap: 2mm;
+            background: var(--fond-flyer);
+            font-size: 10pt;
+            line-height: 1.3;
+        }
+
+        /* Mode A5 : une seule feuille A5 portrait, un seul flyer */
+        body.a5 .sheet {
+            width: 148.5mm;
+        }
+
+        body.a5 .flyer+.flyer {
+            display: none;
+        }
+
+        /* Ligne de découpe entre les deux flyers */
+        .flyer+.flyer {
+            border-left: 1px dashed #999;
+        }
+
+        /* En-tête */
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 4mm;
+            border-bottom: 2px solid var(--or);
+            padding-bottom: 2mm;
+        }
+
+        .header img {
+            display: block;
+            height: auto;
+        }
+
+        .logo-apel {
+            width: 24mm;
+        }
+
+        .header-text {
+            flex: 1;
+            text-align: center;
+        }
+
+        .operation-label {
+            font-size: 8pt;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .title {
+            font-family: var(--titre-font);
+            font-weight: var(--titre-weight);
+            font-size: 26pt;
+            line-height: 1.05;
+            color: var(--principal);
+        }
+
+        .title .deuc {
+            color: var(--accent);
+        }
+
+        .sous-titre {
+            font-family: var(--titre-font);
+            font-size: 13pt;
+            color: var(--accent);
+            margin-top: 0.5mm;
+        }
+
+        /* Bandeau partenaire : logo du Snack'Deuc + adresse */
+        .partenaire {
+            display: flex;
+            align-items: center;
+            gap: 4mm;
+            background: var(--fond-ligne);
+            border-radius: 2mm;
+            padding: 1.5mm 3.5mm;
+        }
+
+        .logo-partenaire {
+            display: block;
+            width: 42mm;
+            height: auto;
+            mix-blend-mode: multiply;
+        }
+
+        .partenaire-texte {
+            flex: 1;
+            font-size: 8.5pt;
+            line-height: 1.35;
+        }
+
+        .partenaire-texte strong {
+            color: var(--principal);
+        }
+
+        /* Texte d'introduction */
+        .intro p+p {
+            margin-top: 1.2mm;
+        }
+
+        .highlight {
+            font-weight: 800;
+            color: var(--principal);
+        }
+
+        .steps {
+            margin: 0.6mm 0 0 5mm;
+        }
+
+        /* Encadré infos pratiques */
+        .infos {
+            background: var(--fond-ligne);
+            border-left: 4px solid var(--or);
+            border-radius: 2mm;
+            padding: 2mm 3.5mm;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2mm;
+        }
+
+        .infos p {
+            display: flex;
+            gap: 2mm;
+        }
+
+        .infos .emoji {
+            flex-shrink: 0;
+        }
+
+        /* Tableau de commande */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 10pt;
+        }
+
+        th {
+            background: var(--principal);
+            color: #fff;
+            font-weight: 700;
+            text-align: left;
+            padding: 1.3mm 2mm;
+            border: 1px solid var(--principal);
+        }
+
+        td {
+            border: 1px solid #CFC4B2;
+            padding: 1.4mm 2.5mm;
+            vertical-align: middle;
+        }
+
+        tbody tr:nth-child(odd) td {
+            background: var(--fond-ligne);
+        }
+
+        .col-prix,
+        .col-qte,
+        .col-total {
+            width: 16mm;
+            text-align: center;
+        }
+
+        .col-total {
+            width: 18mm;
+        }
+
+        .produit-nom {
+            font-weight: 800;
+        }
+
+        .produit-compo {
+            display: block;
+            font-size: 8.5pt;
+            font-style: italic;
+            color: var(--texte-doux);
+            line-height: 1.2;
+        }
+
+        .prix {
+            font-weight: 800;
+            color: var(--principal);
+            white-space: nowrap;
+        }
+
+        .total-row td {
+            background: #fff !important;
+            font-weight: 900;
+            text-transform: uppercase;
+            text-align: right;
+            border-top: 2px solid var(--principal);
+            padding: 1.8mm 2.5mm;
+        }
+
+        /* Coordonnées de la famille */
+        .fields {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5mm;
+        }
+
+        .field-row {
+            display: flex;
+            gap: 4mm;
+        }
+
+        .field {
+            display: flex;
+            align-items: flex-end;
+            gap: 2mm;
+            font-weight: 700;
+            flex: 1;
+        }
+
+        .field.small {
+            flex: 0 0 30mm;
+        }
+
+        .field .line {
+            flex: 1;
+            border-bottom: 1px solid var(--texte-doux);
+            height: 6mm;
+        }
+
+        /* Pied de page */
+        .footer {
+            margin-top: auto;
+            border-top: 2px solid var(--or);
+            padding-top: 1.5mm;
+            font-size: 8.5pt;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .allergenes {
+            font-size: 7.5pt;
+            font-style: italic;
+            color: var(--texte-doux);
+            line-height: 1.3;
+            margin-bottom: 1mm;
+        }
+
+        /* ──────────────────────────────────────────────────────────────
+           IMPRESSION : sans marges (format @page défini dans #page-style)
+           ────────────────────────────────────────────────────────────── */
+        @media print {
+
+            *,
+            *::before,
+            *::after {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            body {
+                background: #fff;
+                padding: 0;
+                display: block;
+            }
+
+            .controls {
+                display: none;
+            }
+
+            .sheet {
+                box-shadow: none;
+                overflow: hidden;
+            }
+        }
+    </style>
+    <!-- Format de page, modifié par printFormat() : A4 paysage ou A5 portrait -->
+    <style id="page-style">
+        @page {
+            size: A4 landscape;
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="controls">
+        <h2>👑 Flyer – Opération Brioche des Rois (2 par page A4)</h2>
+        <button type="button" onclick="printFormat('a4')">🖨️ Imprimer</button>
+    </div>
+
+    <div class="controls">
+        <h2>👑 Flyer – Opération Brioche des Rois A5</h2>
+        <button type="button" onclick="printFormat('a5')">🖨️ Imprimer</button>
+    </div>
+
+    <div class="sheet" id="sheet"></div>
+
+    <!-- ─────────── TEMPLATE D'UN FLYER A5 ─────────── -->
+    <template id="flyer-template">
+        <div class="flyer">
+
+            <div class="header">
+                <img class="logo-apel" src="logo_apel.png" alt="Logo APEL" />
+                <div class="header-text">
+                    <p class="operation-label">APEL Notre Dame – Opération Brioche des Rois</p>
+                    <!-- « Deuc » se prononce « duck » (canard) : « C'est parti mon canard ! » -->
+                    <h1 class="title">C’est parti mon <span class="deuc">Deuc</span> ! 🦆</h1>
+                    <p class="sous-titre">On tire les rois ensemble 👑</p>
+                </div>
+            </div>
+
+            <div class="partenaire">
+                <img class="logo-partenaire" src="logo_snackdeuc.png" alt="Logo Le Snack’Deuc" />
+                <p class="partenaire-texte">En partenariat avec <strong>Le Snack’Deuc</strong><br>
+                    Boulangerie – Pâtisserie<br>1, Zone du Chalet – 22250 Broons</p>
+            </div>
+
+            <div class="intro">
+                <p>Des brioches des rois artisanales, préparées par nos voisins du Snack’Deuc :
+                    <strong>de quoi tirer les rois en famille</strong> 👑<br>
+                    <span class="highlight">1 brioche vendue = 1 € reversé à l’élève vendeur !</span>
+                </p>
+                <p>Commandes jusqu’au <strong>jeudi 7 janvier</strong> inclus. Pour en profiter :</p>
+                <ol class="steps">
+                    <li>Remplissez ce flyer ;</li>
+                    <li>Glissez-le avec votre règlement dans une enveloppe (nom, prénom, classe) ;</li>
+                    <li>Déposez l’enveloppe dans la boîte aux lettres de l’APEL.</li>
+                </ol>
+            </div>
+
+            <div class="infos">
+                <p><span class="emoji">👑</span><span>Distribution le <strong>jeudi 14 janvier</strong> à l’école, à
+                        la fin des cours.</span></p>
+                <p><span class="emoji">🥐</span><span><strong>Produit frais :</strong> brioches à récupérer le jour
+                        même.</span></p>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Brioche des rois (6 parts)</th>
+                        <th class="col-prix">Prix</th>
+                        <th class="col-qte">Quantité</th>
+                        <th class="col-total">Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="produit-nom">Grains de fruits</span>
+                            <span class="produit-compo">Brioche parsemée de grains de fruits</span>
+                        </td>
+                        <td class="col-prix prix">10 €</td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td><span class="produit-nom">Pépites de chocolat</span>
+                            <span class="produit-compo">Brioche aux pépites de chocolat</span>
+                        </td>
+                        <td class="col-prix prix">10 €</td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td><span class="produit-nom">Sucre</span>
+                            <span class="produit-compo">Brioche au sucre</span>
+                        </td>
+                        <td class="col-prix prix">10 €</td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr class="total-row">
+                        <td colspan="3">Total à régler</td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="fields">
+                <div class="field-row">
+                    <div class="field">Nom <span class="line"></span></div>
+                    <div class="field">Prénom <span class="line"></span></div>
+                    <div class="field small">Classe <span class="line"></span></div>
+                </div>
+            </div>
+
+            <div class="footer">
+                <p class="allergenes">Allergènes : gluten, œufs, lait.</p>
+                <p>Règlement en espèces ou par chèque à l’ordre de « APEL Notre Dame »</p>
+                <p><strong>Contact APEL :</strong> apel.notredamebroons@gmail.com</p>
+            </div>
+        </div>
+    </template>
+
+    <script>
+        // Duplique le flyer pour en avoir 2 sur la feuille A4.
+        const FLYERS_PER_SHEET = 2;
+        const sheet = document.getElementById('sheet');
+        const template = document.getElementById('flyer-template');
+        for (let flyerIndex = 0; flyerIndex < FLYERS_PER_SHEET; flyerIndex++) {
+            sheet.appendChild(template.content.cloneNode(true));
+        }
+
+        // Bascule le format de page puis lance l'impression.
+        const pageStyle = document.getElementById('page-style');
+        const PAGE_SIZES = { a4: 'A4 landscape', a5: 'A5 portrait' };
+
+        /**
+         * Switch the page layout between A4 (2 flyers) and A5 (1 flyer).
+         *
+         * FR : Bascule la mise en page entre A4 (2 flyers) et A5 (1 flyer).
+         *
+         * @param {'a4'|'a5'} format Format de page voulu.
+         */
+        function setFormat(format) {
+            document.body.classList.toggle('a5', format === 'a5');
+            pageStyle.textContent = `@page { size: ${PAGE_SIZES[format]}; margin: 0; }`;
+        }
+
+        /**
+         * Apply the page format, then open the print dialog.
+         *
+         * FR : Applique le format de page puis ouvre la fenêtre d'impression.
+         *
+         * @param {'a4'|'a5'} format Format de page voulu.
+         */
+        function printFormat(format) {
+            setFormat(format);
+            window.print();
+        }
+
+        // Retour à l'affichage A4 après l'impression.
+        window.addEventListener('afterprint', () => setFormat('a4'));
+    </script>
+
+</body>
+
+</html>
